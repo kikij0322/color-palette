@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片取色板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-icon"></div>
+    <h1>图片取色板</h1>
+    <p>上传一张图片，自动提取其中的主色调。<br>编辑、排序、导出，一切都在本地完成。</p>
+  </div>
+
+  <!-- Upload -->
+  <div class="glass-card upload-area" id="upload-card">
+    <div class="upload-zone" id="upload-zone">
+      <span class="upload-icon"></span>
+      <h3>选择图片</h3>
+      <p class="hint">拖拽到此处，或点击浏览文件</p>
+      <input type="file" id="file-input" accept="image/*">
+    </div>
+    <div class="upload-preview" id="upload-preview">
+      <img id="upload-thumb" alt="预览">
+    </div>
+  </div>
+
+  <div class="section-spacer"></div>
+
+  <!-- Palette -->
+  <div class="glass-card" id="palette-card" style="display:none;">
+    <div class="section-label">色板<span class="edit-badge"> · 编辑中</span></div>
+    <div class="loading-msg" id="loading-msg">
+      <div class="spinner"></div>
+      <p>正在分析图片颜色…</p>
+    </div>
+    <div class="palette-row" id="palette-row"></div>
+    <div class="hex-labels" id="hex-labels"></div>
+    <div class="toolbar">
+      <button class="pill-btn" id="edit-toggle">编辑</button>
+      <button class="pill-btn" id="add-swatch" style="display:none;">+ 添加</button>
+    </div>
+  </div>
+
+  <div class="section-spacer"></div>
+
+  <!-- Export -->
+  <div class="glass-card" id="export-card" style="display:none;">
+    <div class="section-label">导出</div>
+    <div class="export-row">
+      <button class="export-btn" id="export-both">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><circle cx="5" cy="6" r="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 12l3-4 2 2.5L9 6l6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        原图 + 色板
+      </button>
+      <button class="export-btn" id="export-palette">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="4" height="4" rx="1" fill="currentColor"/><rect x="7.5" y="1.5" width="4" height="4" rx="1" fill="currentColor" opacity="0.6"/><rect x="1.5" y="7.5" width="4" height="4" rx="1" fill="currentColor" opacity="0.4"/><rect x="7.5" y="7.5" width="4" height="4" rx="1" fill="currentColor" opacity="0.8"/></svg>
+        仅色板
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>色板数据仅保存在你的浏览器中</p>
+  </div>
+
+</div>
+
+<canvas id="hidden-canvas"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
